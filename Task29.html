@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Visuals</title>
+    <style>
+        body{
+            margin: 0;
+            justify-content: center;
+            align-items: center;
+            background: black;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .sec-1{
+            padding: 80px 120px;
+            text-align: center;
+        }
+        h1{
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            background: linear-gradient(to bottom,#ffffff,#b7bcc7);
+            background-clip: text;
+            color: transparent;
+        }
+        p{
+            font-size: 22px;
+            color: #8a92a3;
+            line-height: 1.6;
+            max-width: 650px;
+            margin: auto;
+        }
+          .sec-2{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            grid-auto-flow: row;
+            padding: 50px;
+            gap: 30px;
+        }
+        .main{
+            background: #0f1117;
+            width: 280px;
+            height: 400px;
+            padding: 30px;
+            border-radius: 20px;  
+        }
+        .main:hover{
+            border: 1px solid rgb(77, 77, 247);
+            transition:all 0.35s ease;
+        }
+        .loki{
+            background: black;
+            width: 250px;
+            height:250px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+           
+
+        }
+        h2{
+            color: white;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        p{
+            color: #7f8aa3;
+            line-height: 1.6;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .icon{
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            background-color:#1a1d24;
+            width: 100px;
+            height: 80px;
+            box-shadow: 10px 10px 20px #0a0c10, -10px -10px 20px #2a2e38;
+            border-radius: 20px;
+            transition: all linear 0.4s;
+        }
+        .icon:active{
+            transform:  scale(0.9);
+            box-shadow: inset 5px 5px 10px #0a0c10,inset -5px -5px 10px #2a2e38;
+        }
+        
+        .flash{
+            font-size: 40px;
+          padding-top: 13px;
+        }
+        .icons{
+            width: 150px;
+            height: 100px;
+            border-radius: 30px;
+            margin: auto 0;
+            box-shadow: none;
+            background: linear-gradient(135deg,#6062c3,#1c9db4);
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+        .main:hover .icons{
+            transform: rotateY(25deg)rotateX(15deg);
+        }
+        .loki-1{
+            background-color: rgb(218,211,211);
+            width: 250px;
+            height:200px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+        .loki-1:hover{
+           background: url(https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=500&q=80);
+        }
+        .lo{
+            background-color: black;
+            width: 250px;
+            height:300px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        
+        .box {
+           
+            border: 1px solid rgba(255, 255, 255, 0.058);
+            width: 80px;
+            height: 35px;
+            background-color: rgba(255, 255, 255, 0.058);
+        }
+
+        .box-1 {
+            
+            display: flex;
+            gap: 20px;
+            animation: scroll 4s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translatey(0);
+            }
+
+            100% {
+                transform: translateX(-100px);
+            }
+        }
+         .circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle, white 30%, rgb(232, 128, 24), transparent 70%);
+            animation: zoomIn 2s infinite ease-in-out,
+                zoomOut 4s infinite linear;
+
+        }
+
+        @keyframes zoomIn {
+            0% {
+                transform: scale(0.8);
+                box-shadow: 0 0 10px rgb(225, 123, 40), 0 0 20px rgb(215, 212, 40);
+            }
+
+            50% {
+                transform: scale(1.3);
+                box-shadow: 0 0 0px rgb(157, 225, 40), 0 0 0px rgb(40, 215, 215);
+            }
+
+        }
+
+        @keyframes zoomOut {
+            0% {
+                border-color: rgb(226, 179, 50);
+            }
+
+            50% {
+                border-color: rgb(226, 144, 50);
+            }
+        }
+        .container-1 {
+            width: 110px;
+            height: 110px;
+            background-color: rgba(255, 255, 255, 0.058);
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+        .slider-cicrle {
+            height: 70px;
+            width: 70px;
+            border-radius: 50%;
+            position: absolute;
+            background-color: rgb(240, 179, 66);
+            bottom: -30px;
+            right: -30px;
+            animation:slider 5s linear infinite alternate;
+        }
+        @keyframes slider {
+            0% {
+                bottom: -30px;
+                right: -30px;
+                filter: (0px);
+            }
+
+            50% {
+                bottom: 20px;
+                right: 20px;
+                filter: blur(6px);
+            }
+
+            100% {
+                bottom: 110px;
+                right: 110px;
+                filter: (0px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sec-1">
+        <h1>Advanced CSS <span>Visuals</span></h1>
+        <p>A masterclass in CSS-only shadows, animations, and image
+            processing for modern web developers.
+        </p>
+    </div>
+
+    <div class="sec-2">
+        <div class="main">
+            <div class="loki">
+                <div class="icon"><span class="flash">&#9889</span></div>
+            </div>
+            <h2>Soft UI Depth</h2>
+            <p>Uses dual box-shadows (light and dark) to create a tactile, extruded look. Perfect for buttons.</p> 
+        </div>
+
+        <div class="main">
+            <div class="loki">
+                <div class="icons">VIP</div>
+            </div>
+            <h2>Perspective Hover</h2>
+            <p>Utilizes preserve-3D and translateZ 
+            to give elements physical volume on <br>hover.</p>
+        </div>
+
+        <div class="main">
+            <div class="loki-1">
+                
+            </div>
+            <h2>Dynamic Filtering</h2>
+            <p>CSS filters turn grayscale images into <br>
+             vibrant,glowing focal points without <br>
+            heavy image assets.</p>
+        </div>
+
+        <div class="main">
+            <div class="lo">
+              <div class=box-1>
+                        <div class=box></div>
+                        <div class=box></div>
+                        <div class=box></div>
+                        <div class=box></div>
+                    </div>
+                    </div>
+            <h2>Infinite Seamless </h2>
+            <p>A CSS-0nly loop technique for tickers or  using standard keyframe  translation.
+             
+           </p>
+        </div>
+
+        <div class="main">
+            <div class="loki">
+               <div class=circle></div>
+            </div>
+            <h2>Aura Glow</h2>
+            <p>combines multiple shadow layers with a rotating hue filter for a mesmerizing "gaming" glow effect.
+            </p>
+        </div>
+
+        <div class="main">
+            <div class="loki">
+                 <div class="container-1">
+                        <div class=slider-cicrle></div>
+                    </div>
+            </div>
+            <h2>Frosted Glass Blur</h2>
+            <p>The modern standard. Uses backdrop-filter to distort background elements dynamically</p>
+        </div>
+
+        <div class="main">
+            <div class="loki">
+                 <h2 class=heading><b>ERROR</b></h2>
+            </div>
+            <h2>Cyberpunk Glitch</h2>
+            <p>Uses pseudo-elements and clip-path animations to create a high-energy digital distortion effects.</p>
+        </div>
+    </div>
+
+    
+</body>
+</html>
